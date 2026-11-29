@@ -237,3 +237,27 @@ content:'';display:block;position:absolute;width:clamp(155px,19vw,250px);height:
 #our-story.about::after,.services::before,.team::before,.faq::after,.concerns::after,.resources::before,.contact::after,.start-here::before{width:150px;height:105px;opacity:.82}
 #our-story,.services,.faq,.resources,.team,.concerns,.contact,.start-here{padding-top:105px;padding-bottom:105px}
 }
+
+/* Boutique Botanical - approved Our Story section */
+#our-story.boutique-story{background:#FAF8F3!important;color:#142744;padding:72px 0 90px;position:relative;isolation:isolate}
+#our-story.boutique-story::before,#our-story.boutique-story::after{content:"";position:absolute;display:block;width:220px;height:190px;background:url('05_BRAND_ASSETS/sage-watercolor-leaves.png') center/contain no-repeat;opacity:.22;z-index:-1;pointer-events:none}
+#our-story.boutique-story::before{left:-42px;top:15px;transform:rotate(-18deg)}
+#our-story.boutique-story::after{right:-40px;bottom:12px;left:auto;top:auto;transform:rotate(165deg)}
+#our-story .section-container{width:min(92%,1260px);margin-inline:auto}
+#our-story .story-kicker{font:700 .75rem/1.6 'Nunito',Arial,sans-serif;text-align:center;letter-spacing:.16em;color:#65836f;margin:0 0 8px}
+#our-story h1{text-align:center;color:#142744;font:400 clamp(2.6rem,5vw,4.15rem)/1.15 'Lora',Georgia,serif;margin:0 0 12px}
+#our-story .story-subtitle{text-align:center;font:italic clamp(1.2rem,2.4vw,1.85rem)/1.5 'Lora',Georgia,serif;color:#77518A;max-width:970px;margin:0 auto 46px}
+#our-story .story-layout{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(30px,4vw,65px);align-items:start}
+#our-story .story-figure{margin:0}
+#our-story .story-photo{aspect-ratio:1;border:2px solid #C09F65;padding:8px;background:#fffdfa;border-radius:24px;box-shadow:0 12px 30px #14274414;overflow:hidden}
+#our-story .story-photo img{width:100%;height:100%;object-fit:cover;border-radius:15px}
+#our-story .story-figure figcaption{font:italic .95rem/1.7 'Lora',Georgia,serif;text-align:center;color:#485866;margin:17px 12px 0}
+#our-story .story-figure figcaption strong{font-weight:700}
+#our-story .story-reflection{text-align:center;margin:30px 15px 0;border-top:1px solid #C4A778;padding:19px 0 0}
+#our-story .story-leaf{font-size:1.5rem;color:#799B7E}
+#our-story .story-script{font:italic clamp(1.35rem,2.5vw,1.85rem)/1.35 'Lora',Georgia,serif;color:#77518A;margin:8px 0 7px}
+#our-story .story-reflection>p:last-child{color:#42576B;font:1rem/1.65 'Lora',Georgia,serif;margin:0}
+#our-story .story-narrative{border-left:1px solid #BFA16D;padding-left:29px}
+#our-story .story-narrative p{font:1.04rem/1.85 'Nunito',Arial,sans-serif;color:#2F4054;margin:0 0 21px}
+#our-story .story-narrative strong{color:#26384E;font-weight:800}
+@media(max-width:800px){#our-story.boutique-story{padding:55px 0}#our-story .story-layout{grid-template-columns:1fr;gap:40px}#our-story .story-photo-column{max-width:580px;margin-inline:auto}#our-story .story-narrative{border-left:0;border-top:1px solid #BFA16D;padding:22px 0 0}#our-story .story-figure figcaption{margin-inline:4px}}
