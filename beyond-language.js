@@ -1,6 +1,6 @@
 /* Language navigation with same-topic routing wherever a Spanish counterpart exists. */
 (()=>{"use strict";
-const pairs={"index.html":"es.html","our-story.html":"historia.html","family-first-step.html":"comenzar.html","insurance.html":"seguros.html","contact.html":"contacto-es.html"};
+const pairs={"family-advocacy.html":"defensa-familiar.html","intake-path.html":"primeros-pasos.html","our-clinical-approach.html":"enfoque-clinico.html","family-events.html":"eventos-familiares.html","family-updates.html":"actualizaciones-familiares.html","index.html":"es.html","our-story.html":"historia.html","family-first-step.html":"comenzar.html","insurance.html":"seguros.html","contact.html":"contacto-es.html"};
 const reverse=Object.fromEntries(Object.entries(pairs).map(([en,es])=>[es,en]));
 const current=location.pathname.split("/").pop()||"index.html",spanish=(document.documentElement.lang||"").toLowerCase().startsWith("es");
 const english=reverse[current]|| (spanish?"index.html":current);
