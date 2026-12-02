@@ -31,7 +31,7 @@ const dialog=el("dialog","bf-dialog");dialog.id="bf-parent-guide";dialog.setAttr
 const pane=el("div","bf-pane"),top=el("div","bf-top"),head=el("div"),title=el("h2","",t.title),close=el("button","bf-close","×");title.id="bf-guide-title";close.type="button";close.setAttribute("aria-label",t.close);
 head.append(el("p","bf-kicker",t.kicker),title);top.append(head,close);
 const intro=el("p","bf-welcome",t.welcome),primary=el("div","bf-primary");
-const start=a(t.beginLink,es?"comenzar.html":"family-first-step.html");start.className="bf-button";
+const start=a(t.beginLink,es?"primeros-pasos.html":"intake-path.html");start.className="bf-button";
 const phone=el("a","bf-call",t.call+" · 551-239-3343");phone.href="tel:+15512393343";
 primary.append(start,phone);
 const content=el("div","bf-reply"),answers=el("div","bf-faqs");
@@ -41,11 +41,15 @@ inner.append(el("p","",answer),a(t.faqLink,link));d.append(summary,inner);answer
 }
 pane.append(top,intro,primary,content,answers,el("p","bf-disclose",t.note));dialog.append(pane);document.body.append(launch,dialog);
 const button=(text,handler)=>{let b=el("button","",text);b.type="button";b.onclick=handler;return b};
-const topics=[["start",t.start],["insurance",t.insurance],["resources",t.resources],["human",t.human]];
+const topics=[["start",t.start],["insurance",t.insurance],["resources",t.resources],["advocacy",es?"Derechos y apoyo familiar":"Family advocacy & rights"],["clinical",es?"Nuestro enfoque clínico":"Our clinical approach"],["events",es?"Actividades y eventos":"Community events"],["updates",es?"Novedades para familias":"Family updates"],["human",t.human]];
 function home(focus=false){let h=el("h3","",t.question);h.tabIndex=-1;const choices=el("div","bf-options");topics.forEach(([key,label])=>choices.append(button(label+" →",()=>answer(key))));content.replaceChildren(h,choices);if(focus)h.focus();}
 function answer(topic){
 let data={
-start:[t.beginTitle,t.beginBody,[[t.beginLink,es?"comenzar.html":"family-first-step.html"],[t.callback,es?"contacto-es.html":"request-a-callback.html"]]],
+advocacy:[es?"Apoyo para familias":"Family advocacy & empowerment",es?"Conoce recursos oficiales de NJ sobre educación especial, DDD y seguros.":"Explore NJ rights, DDD services, insurance questions and reliable ways to advocate.",[[es?"Abrir recursos de defensa":"Explore advocacy",es?"defensa-familiar.html":"family-advocacy.html"]]],
+clinical:[es?"Cómo cuidamos la calidad":"Our clinical approach",es?"Conoce cómo se planifican las metas, la supervisión y la revisión del progreso.":"Learn how individualized goals, clinical supervision and progress reviews are approached.",[[es?"Conocer el enfoque":"Learn our approach",es?"enfoque-clinico.html":"our-clinical-approach.html"]]],
+events:[es?"Comunidad y eventos":"Community & events",es?"Encuentra fuentes oficiales para talleres y actividades.":"Discover verified sources for public family workshops and activities.",[[es?"Explorar eventos":"Explore events",es?"eventos-familiares.html":"family-events.html"]]],
+updates:[es?"Conexión Familiar":"Beyond Family Connection",es?"El boletín está en preparación. No hay suscripción automática todavía.":"Helpful updates and family learning; automatic newsletter subscriptions are not connected yet.",[[es?"Ver novedades":"See family updates",es?"actualizaciones-familiares.html":"family-updates.html"]]],
+start:[t.beginTitle,t.beginBody,[[t.beginLink,es?"primeros-pasos.html":"intake-path.html"],[t.callback,es?"contacto-es.html":"request-a-callback.html"]]],
 insurance:[t.insTitle,t.insBody,[[t.insLink,es?"seguros.html":"insurance.html"],[t.call,"tel:+15512393343"]]],
 resources:[t.resTitle,t.resBody,[[t.resLink,"nj-resource-guide.html"],[t.call,"tel:+15512393343"]]],
 human:[t.personTitle,t.personBody,[[t.call,"tel:+15512393343"],[t.personLink,es?"contacto-es.html":"request-a-callback.html"],["Email","mailto:info@beyondadventuresandgrowth.com?subject=Family%20inquiry"]]]
