@@ -31,8 +31,55 @@ const query=document.getElementById('query'),category=document.getElementById('c
 const filtersFromURL=new URLSearchParams(location.search);
 for(const [field,key] of [[category,'category'],[area,'area']]){const value=filtersFromURL.get(key);if([...field.options].some(option=>option.value===value))field.value=value;}
 query.value=filtersFromURL.get('q')||'';
-function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
-function matches(item,q,c,a){const text=norm(Object.values(item).join(' '));return (!c||item.category===c)&&(!a||item.area===a)&&norm(q).split(/\s+/).filter(Boolean).every(t=>text.includes(t))}
+function norm(s){return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+/* Search vocabulary: parent-friendly terms, spelling variations and related services.
+   Only existing directory entries are returned; terms do not create unverified listings. */
+const searchGroups=[
+ ['barber','barbers','barbershop','haircut','haircuts','hairdresser','hairstylist','hair salon','hair care','hair cut','hair cuts','cutz','trims'],
+ ['camp','camps','camping','summer camp','day camp','overnight camp','sleepaway','summer programs'],
+ ['respite','caregiver break','short term care','relief care','temporary care'],
+ ['sensory','sensory friendly','sensory aware','autism friendly','autistic friendly','accommodations'],
+ ['accessible','accessibility','adaptive','inclusive','disability friendly','wheelchair friendly'],
+ ['swimming','swim','pool','aquatics'],
+ ['sport','sports','athletics','exercise','fitness'],
+ ['playground','playgrounds','park','parks','play area'],
+ ['therapy','therapies','therapist','therapists','treatment'],
+ ['speech','speech therapy','speech language','slp','communication'],
+ ['occupational therapy','occupational therapist','ot','fine motor'],
+ ['physical therapy','physiotherapy','pt','mobility'],
+ ['aba','applied behavior analysis','behavior therapy','behaviour therapy','behavioral'],
+ ['school','education','educational','iep','special education'],
+ ['advocate','advocacy','advocates','rights'],
+ ['financial aid','funding','grant','grants','scholarship','scholarships','free','assistance'],
+ ['benefit','benefits','ssi','social security','supplemental security income'],
+ ['adult','adults','grown up','transition','young adult'],
+ ['kid','kids','child','children','youth','pediatric'],
+ ['transport','transportation','rides','ride','travel assistance'],
+ ['holiday','vacation','trip','travel','getaway'],
+ ['activities','activity','outings','outing','fun things to do','recreation'],
+ ['autism','autistic','asd','neurodivergent'],
+ ['disability','disabilities','disabled','special needs'],
+ ['clothes','clothing','apparel','adaptive clothing'],
+ ['lawyer','lawyers','attorney','attorneys','legal aid','legal help'],
+ ['trust','trusts','estate planning','will','wills'],
+ ['doctor','doctors','physician','physicians','medical','healthcare']
+].map(group=>group.map(norm));
+function tokenMatches(text,token){
+ if(text.includes(token))return true;
+ // Singular/plural variants while avoiding overly broad short words.
+ const root=token.length>4&&token.endsWith('ies')?token.slice(0,-3)+'y':token.length>4&&token.endsWith('s')?token.slice(0,-1):token;
+ if(root.length>3&&text.includes(root))return true;
+ return searchGroups.some(group=>group.some(term=>term===token||term===root)&&group.some(term=>text.includes(term)));
+}
+function matches(item,q,c,a){
+ if(c&&item.category!==c||a&&item.area!==a)return false;
+ const words=norm(q).split(/\s+/).filter(Boolean);
+ if(!words.length)return true;
+ const text=norm([item.title,item.category,item.area,item.kind,item.description,item.keywords].join(' '));
+ // Preserve precise provider names and multiword phrases first.
+ if(text.includes(words.join(' ')))return true;
+ return words.every(word=>tokenMatches(text,word));
+}
 function filter(){let n=0;items.forEach(item=>{const visible=matches(item,query.value,category.value,area.value);document.getElementById(item.id).hidden=!visible;if(visible)n++});document.getElementById('status').textContent=n+' of '+items.length+' resources shown';document.getElementById('empty').hidden=n!==0;}
 function filterAndRemember(){const u=new URL(location.href);for(const [el,key] of [[query,'q'],[category,'category'],[area,'area']]){if(el.value)u.searchParams.set(key,el.value);else u.searchParams.delete(key);}history.replaceState(null,'',u);filter();}
 const form=document.getElementById('search'),preview=document.getElementById('filter-preview'),status=document.getElementById('status'),directory=document.getElementById('directory');
